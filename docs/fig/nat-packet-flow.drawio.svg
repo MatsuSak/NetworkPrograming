@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 425" font-family="system-ui, sans-serif" font-size="11">
+  <defs>
+    <marker id="a" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto">
+      <path d="M0,0 L7,2.5 L0,5Z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#fff"/>
+
+  <!-- Column headers -->
+  <text x="70" y="18" text-anchor="middle" fill="#333" font-weight="bold" font-size="12">学生 PC</text>
+  <text x="240" y="18" text-anchor="middle" fill="#333" font-weight="bold" font-size="12">RPi (wlan0)</text>
+  <text x="380" y="18" text-anchor="middle" fill="#333" font-weight="bold" font-size="12">RPi (eth0)</text>
+  <text x="540" y="18" text-anchor="middle" fill="#333" font-weight="bold" font-size="12">AP-P</text>
+
+  <!-- Lifelines -->
+  <line x1="70" y1="28" x2="70" y2="415" stroke="#ddd" stroke-width="1"/>
+  <line x1="240" y1="28" x2="240" y2="415" stroke="#ddd" stroke-width="1"/>
+  <line x1="380" y1="28" x2="380" y2="415" stroke="#ddd" stroke-width="1"/>
+  <line x1="540" y1="28" x2="540" y2="415" stroke="#ddd" stroke-width="1"/>
+
+  <!-- ① PC → wlan0 -->
+  <line x1="74" y1="55" x2="236" y2="55" stroke="#333" stroke-width="1.2" marker-end="url(#a)"/>
+  <text x="155" y="49" text-anchor="middle" fill="#666" font-size="10">① WiFi で送信</text>
+  <rect x="80" y="61" width="200" height="17" rx="3" fill="#f5f5f5" stroke="#ddd" stroke-width="0.8"/>
+  <text x="180" y="73" text-anchor="middle" fill="#666" font-size="9" font-family="monospace">Src: 192.168.N.xx  Dst: 10.0.0.1</text>
+
+  <!-- ② wlan0 → eth0 -->
+  <line x1="244" y1="105" x2="376" y2="105" stroke="#333" stroke-width="1.2" marker-end="url(#a)"/>
+  <text x="310" y="99" text-anchor="middle" fill="#666" font-size="10">② IP 転送 (ip_forward=1)</text>
+
+  <!-- ③ NAT -->
+  <rect x="358" y="132" width="46" height="22" rx="3" fill="#f5f5f5" stroke="#333" stroke-width="1"/>
+  <text x="381" y="147" text-anchor="middle" fill="#333" font-size="9" font-weight="bold">NAT</text>
+
+  <!-- ④ eth0 → AP-P -->
+  <line x1="404" y1="175" x2="536" y2="175" stroke="#333" stroke-width="1.2" marker-end="url(#a)"/>
+  <text x="470" y="169" text-anchor="middle" fill="#666" font-size="10">③④ Src を書き換えて送信</text>
+  <rect x="410" y="181" width="195" height="17" rx="3" fill="#f5f5f5" stroke="#ddd" stroke-width="0.8"/>
+  <text x="507" y="193" text-anchor="middle" fill="#666" font-size="9" font-family="monospace">Src: 10.0.0.10N  Dst: 10.0.0.1</text>
+
+  <!-- Divider -->
+  <line x1="30" y1="220" x2="590" y2="220" stroke="#ccc" stroke-width="0.8" stroke-dasharray="6,4"/>
+  <text x="310" y="233" text-anchor="middle" fill="#999" font-size="10">応答（戻り）</text>
+
+  <!-- ⑤ AP-P → eth0 -->
+  <line x1="536" y1="255" x2="384" y2="255" stroke="#333" stroke-width="1.2" marker-end="url(#a)"/>
+  <text x="460" y="249" text-anchor="middle" fill="#666" font-size="10">⑤ 応答を返す</text>
+  <rect x="388" y="261" width="195" height="17" rx="3" fill="#f5f5f5" stroke="#ddd" stroke-width="0.8"/>
+  <text x="485" y="273" text-anchor="middle" fill="#666" font-size="9" font-family="monospace">Src: 10.0.0.1  Dst: 10.0.0.10N</text>
+
+  <!-- ⑥ NAT reverse -->
+  <rect x="358" y="298" width="46" height="22" rx="3" fill="#f5f5f5" stroke="#333" stroke-width="1"/>
+  <text x="381" y="313" text-anchor="middle" fill="#333" font-size="9" font-weight="bold">NAT</text>
+
+  <!-- ⑦ eth0 → wlan0 -->
+  <line x1="376" y1="342" x2="244" y2="342" stroke="#333" stroke-width="1.2" marker-end="url(#a)"/>
+  <text x="310" y="336" text-anchor="middle" fill="#666" font-size="10">⑥⑦ Dst を逆変換して転送</text>
+
+  <!-- ⑧ wlan0 → PC -->
+  <line x1="236" y1="388" x2="74" y2="388" stroke="#333" stroke-width="1.2" marker-end="url(#a)"/>
+  <text x="155" y="382" text-anchor="middle" fill="#666" font-size="10">⑧ PC へ配送</text>
+  <rect x="80" y="394" width="200" height="17" rx="3" fill="#f5f5f5" stroke="#ddd" stroke-width="0.8"/>
+  <text x="180" y="406" text-anchor="middle" fill="#666" font-size="9" font-family="monospace">Src: 10.0.0.1  Dst: 192.168.N.xx</text>
+</svg>

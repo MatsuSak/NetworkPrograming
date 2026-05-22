@@ -1,0 +1,5 @@
+# AP-CN dnsmasq: DHCP for wlan0 (192.168.{{N}}.0/24)
+interface=wlan0
+dhcp-range=192.168.{{N}}.10,192.168.{{N}}.250,255.255.255.0,24h
+dhcp-option=option:router,192.168.{{N}}.1
+dhcp-option=option:dns-server,192.168.{{N}}.1,8.8.8.8

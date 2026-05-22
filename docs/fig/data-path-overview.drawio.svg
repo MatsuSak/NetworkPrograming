@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 120" font-family="system-ui, sans-serif" font-size="12">
+  <defs>
+    <marker id="a" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto">
+      <path d="M0,0 L7,2.5 L0,5Z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#fff"/>
+
+  <!-- SCD41 -->
+  <rect x="10" y="20" width="110" height="50" rx="4" fill="#fff" stroke="#333" stroke-width="1.2"/>
+  <text x="65" y="42" text-anchor="middle" fill="#333" font-weight="bold">SCD41</text>
+  <text x="65" y="58" text-anchor="middle" fill="#666" font-size="10">CO2 センサ</text>
+
+  <!-- AP-P -->
+  <rect x="190" y="10" width="140" height="70" rx="4" fill="#fff" stroke="#333" stroke-width="1.2"/>
+  <text x="260" y="33" text-anchor="middle" fill="#333" font-weight="bold">AP-P（親 RPi）</text>
+  <text x="260" y="49" text-anchor="middle" fill="#666" font-size="10">MQTT Broker</text>
+  <text x="260" y="66" text-anchor="middle" fill="#666" font-size="11" font-family="monospace">10.0.0.1</text>
+
+  <!-- AP-CN -->
+  <rect x="400" y="10" width="140" height="70" rx="4" fill="#fff" stroke="#333" stroke-width="1.2"/>
+  <text x="470" y="33" text-anchor="middle" fill="#333" font-weight="bold">AP-CN（子 RPi）</text>
+  <text x="470" y="49" text-anchor="middle" fill="#666" font-size="10">WiFi AP + NAT</text>
+  <text x="470" y="66" text-anchor="middle" fill="#666" font-size="11" font-family="monospace">DHCP</text>
+
+  <!-- Student PC -->
+  <rect x="620" y="20" width="120" height="50" rx="4" fill="#fff" stroke="#333" stroke-width="1.2"/>
+  <text x="680" y="42" text-anchor="middle" fill="#333" font-weight="bold">学生 PC</text>
+  <text x="680" y="58" text-anchor="middle" fill="#666" font-size="11" font-family="monospace">192.168.N.xx</text>
+
+  <!-- Arrows -->
+  <line x1="120" y1="45" x2="186" y2="45" stroke="#333" stroke-width="1.2" marker-end="url(#a)"/>
+  <text x="153" y="39" text-anchor="middle" fill="#666" font-size="10">I2C</text>
+
+  <line x1="396" y1="45" x2="330" y2="45" stroke="#333" stroke-width="1.2" marker-end="url(#a)"/>
+  <text x="363" y="39" text-anchor="middle" fill="#666" font-size="10">Ethernet</text>
+
+  <line x1="616" y1="45" x2="540" y2="45" stroke="#333" stroke-width="1.2" marker-end="url(#a)"/>
+  <text x="578" y="39" text-anchor="middle" fill="#666" font-size="10">WiFi</text>
+
+  <!-- Network segment labels -->
+  <line x1="200" y1="100" x2="530" y2="100" stroke="#ccc" stroke-width="0.8"/>
+  <text x="365" y="113" text-anchor="middle" fill="#999" font-size="10">10.0.0.0/24</text>
+  <line x1="540" y1="100" x2="740" y2="100" stroke="#ccc" stroke-width="0.8"/>
+  <text x="640" y="113" text-anchor="middle" fill="#999" font-size="10">192.168.N.0/24</text>
+</svg>

@@ -1,0 +1,162 @@
+openapi: "3.1.0"
+info:
+  title: CO2 Sensor API
+  description: 環境測定演習 - CO2センサデータAPI
+  version: "1.0.0"
+
+servers:
+  - url: http://localhost:8000
+    description: Local development
+
+paths:
+  /health:
+    get:
+      summary: ヘルスチェック
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+
+  /co2/:
+    get:
+      summary: CO2測定値一覧取得
+      parameters:
+        - name: since
+          in: query
+          schema:
+            type: string
+            format: date-time
+          description: 開始日時 (ISO 8601)
+        - name: until
+          in: query
+          schema:
+            type: string
+            format: date-time
+          description: 終了日時 (ISO 8601)
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 100
+            minimum: 1
+            maximum: 1000
+      responses:
+        "200":
+          description: 測定値リスト
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CO2Reading"
+
+    post:
+      summary: CO2測定値登録
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CO2ReadingCreate"
+      responses:
+        "201":
+          description: 登録成功
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CO2Reading"
+
+  /co2/stats:
+    get:
+      summary: CO2統計情報取得
+      parameters:
+        - name: since
+          in: query
+          schema:
+            type: string
+            format: date-time
+        - name: until
+          in: query
+          schema:
+            type: string
+            format: date-time
+      responses:
+        "200":
+          description: 統計情報
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CO2Stats"
+
+components:
+  schemas:
+    CO2ReadingCreate:
+      type: object
+      required:
+        - co2
+      properties:
+        co2:
+          type: number
+          example: 523.0
+        temperature:
+          type: number
+          nullable: true
+          example: 25.3
+        humidity:
+          type: number
+          nullable: true
+          example: 45.2
+        timestamp:
+          type: string
+          format: date-time
+          nullable: true
+
+    CO2Reading:
+      type: object
+      properties:
+        id:
+          type: integer
+        timestamp:
+          type: string
+          format: date-time
+        co2:
+          type: number
+        temperature:
+          type: number
+          nullable: true
+        humidity:
+          type: number
+          nullable: true
+
+    CO2Stats:
+      type: object
+      properties:
+        count:
+          type: integer
+        mean:
+          type: number
+          nullable: true
+        stddev:
+          type: number
+          nullable: true
+        min:
+          type: number
+          nullable: true
+        max:
+          type: number
+          nullable: true
+        start:
+          type: string
+          format: date-time
+          nullable: true
+        end:
+          type: string
+          format: date-time
+          nullable: true

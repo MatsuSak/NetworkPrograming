@@ -1,0 +1,15 @@
+# OS / エディタ
+.DS_Store
+Thumbs.db
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# 環境変数の実体（.env.example のみ公開）
+.env
+
+# Claude Code 設定
+.claude/
