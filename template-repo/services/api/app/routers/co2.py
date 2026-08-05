@@ -25,7 +25,7 @@ async def post_reading(
     TODO: create_reading を呼び出して結果を返す。
     """
     # --- ここから実装 ---
-    raise NotImplementedError("POST /co2/ を実装してください（実装の際，この行は削除してください）")
+    return await create_reading(db, data)
     # --- ここまで ---
 
 
@@ -41,7 +41,7 @@ async def list_readings(
     TODO: get_readings を呼び出して結果を返す。
     """
     # --- ここから実装 ---
-    raise NotImplementedError("GET /co2/ を実装してください（実装の際，この行は削除してください）")
+    return await get_readings(db, since=since, until=until, limit=limit)
     # --- ここまで ---
 
 
@@ -56,5 +56,5 @@ async def reading_stats(
     TODO: get_stats を呼び出して結果を返す。
     """
     # --- ここから実装 ---
-    raise NotImplementedError("GET /co2/stats を実装してください（実装の際，この行は削除してください）")
+    return await get_stats(db, since=since, until=until)
     # --- ここまで ---

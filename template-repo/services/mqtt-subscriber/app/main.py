@@ -43,17 +43,27 @@ def on_message(client, userdata, msg):
     """MQTTメッセージを受信してDBに保存する。
 
     TODO: 以下を実装してください。
-      1. msg.payload を JSON としてデコード
-      2. timestamp, co2, temperature, humidity を取り出す
-      3. save_reading() を呼び出してDBに保存
-      4. エラー時は logger.error() でログ出力
+    1. msg.payload を JSON としてデコード
+    2. timestamp, co2, temperature, humidity を取り出す
+    3. save_reading() を呼び出してDBに保存
+    4. エラー時は logger.error() でログ出力
 
     受信メッセージ例:
-      {"timestamp": "2026-06-01T10:00:00+00:00", "co2": 523.0,
-       "temperature": 25.3, "humidity": 45.2}
+    {"timestamp": "2026-06-01T10:00:00+00:00", "co2": 523.0,
+    "temperature": 25.3, "humidity": 45.2}
     """
     # --- ここから実装 ---
-    raise NotImplementedError("on_message を実装してください（実装の際，この行は削除してください）")
+    try:
+        payload = json.loads(msg.payload.decode())
+        save_reading(payload)
+        logger.info(f"Saved: CO2={payload['co2']}ppm")
+    except json.JSONDecodeError:
+        logger.error(f"Invalid JSON: {msg.payload}")
+    
+    except Exception as e:
+        logger.error(f"Error saving reading: {e}")
+        
+        
     # --- ここまで ---
 
 

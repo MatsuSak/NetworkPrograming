@@ -23,7 +23,19 @@ async def get_latest_co2(limit: int = 10) -> str:
       - 人間が読みやすい形式で文字列として返す
     """
     # --- ここから実装 ---
-    raise NotImplementedError("get_latest_co2 を実装してください")
+    async with httpx.AsyncClient() as client:
+        resp = await client.get(f"{API_BASE_URL}/co2/", params={"limit": limit})
+        resp.raise_for_status()
+        readings = resp.json()
+
+    if not readings:
+      return "データがありません。"
+
+    lines = []
+    for r in readings:
+      lines.append(f"  {r['timestamp']}: CO2={r['co2']}ppm, "f"温度={r.get('temperature', 'N/A')}, "f"湿度={r.get('humidity', 'N/A')}")
+    
+    return f"最新{len(readings)}件のCO2測定値:\n" + "\n".join(lines)
     # --- ここまで ---
 
 
@@ -37,7 +49,26 @@ async def get_co2_stats(since: str | None = None, until: str | None = None) -> s
       - 統計値を読みやすくフォーマットして返す
     """
     # --- ここから実装 ---
-    raise NotImplementedError("get_co2_stats を実装してください")
+    params = {}
+    if since:
+      params["since"] = since
+    if until:
+      params["until"] = until
+
+    async with httpx.AsyncClient() as client:
+        resp = await client.get(f"{API_BASE_URL}/co2/stats", params=params)
+        resp.raise_for_status()
+        stats = resp.json()
+
+    return (
+      f"CO2統計情報:\n"
+      f"  件数: {stats['count']}\n"
+      f"  平均: {stats['mean']}ppm\n"
+      f"  標準偏差: {stats['stddev']}ppm\n"
+      f"  最小: {stats['min']}ppm\n"
+      f"  最大: {stats['max']}ppm\n"
+      f"  期間: {stats['start']} ~ {stats['end']}"
+    )
     # --- ここまで ---
 
 
@@ -51,7 +82,21 @@ async def check_co2_level(threshold: float = 1000.0) -> str:
       3. 超えていなければ正常メッセージを返す
     """
     # --- ここから実装 ---
-    raise NotImplementedError("check_co2_level を実装してください")
+    async with httpx.AsyncClient() as client:
+        resp = await client.get(f"{API_BASE_URL}/co2/", params={"limit": 1})
+        resp.raise_for_status()
+        readings = resp.json()
+
+    if not readings:
+      return "データがありません。"
+
+    latest = readings[0]
+    co2 = latest["co2"]
+
+    if co2 > threshold:
+      return f"[警告] CO2={co2}ppm が閾値 {threshold}ppm を超えています! 換気を推奨します。"
+    else:
+      return f"[正常] CO2={co2}ppm (閾値: {threshold}ppm)"
     # --- ここまで ---
 
 
@@ -65,5 +110,39 @@ async def get_co2_trend(minutes: int = 60) -> str:
       3. トレンド（上昇↑ / 下降↓ / 安定→）を判定して返す
     """
     # --- ここから実装 ---
-    raise NotImplementedError("get_co2_trend を実装してください")
+    from datetime import datetime, timedelta, timezone
+
+    since = (datetime.now(timezone.utc) - timedelta(minutes=minutes)).isoformat()
+
+    async with httpx.AsyncClient() as client:
+        resp = await client.get(
+          f"{API_BASE_URL}/co2/", params={"since": since, "limit": 1000}
+        )
+        resp.raise_for_status()
+        readings = resp.json()
+
+        if len(readings) < 2:
+          return f"直近{minutes}分のデータが不足しています ({len(readings)}件)。"
+
+    # 時系列順に並べ替え (API は新しい順)
+    readings.reverse()
+    mid = len(readings) // 2
+    first_half_avg = sum(r["co2"] for r in readings[:mid]) / mid
+    second_half_avg = sum(r["co2"] for r in readings[mid:]) / (len(readings) - mid)
+    diff = second_half_avg - first_half_avg
+
+    if diff > 20:
+      trend = "上昇傾向"
+    elif diff < -20:
+      trend = "下降傾向"
+    else:
+      trend = "安定"
+
+    return (
+      f"直近{minutes}分のCO2トレンド: {trend}\n"
+      f"  前半平均: {first_half_avg:.1f}ppm\n"
+      f"  後半平均: {second_half_avg:.1f}ppm\n"
+      f"  変化量: {diff:+.1f}ppm\n"
+      f"  データ数: {len(readings)}件"
+    )
     # --- ここまで ---

@@ -35,7 +35,9 @@ class TestMCPDependencies:
           3. レスポンスがリストであることを確認
         """
         # --- ここから実装 ---
-        pytest.skip("test_get_co2_endpoint を実装してください")
+        resp = client.get("/co2/", params={"limit": 5})
+        assert resp.status_code == 200
+        assert isinstance(resp.json(), list)
         # --- ここまで ---
 
     def test_get_co2_stats_endpoint(self, client: httpx.Client):
@@ -47,7 +49,11 @@ class TestMCPDependencies:
           3. レスポンスに count, mean, min, max キーが含まれることを確認
         """
         # --- ここから実装 ---
-        pytest.skip("test_get_co2_stats_endpoint を実装してください")
+        resp = client.get("/co2/stats")
+        assert resp.status_code == 200
+        data = resp.json()
+        assert "count" in data
+        assert "mean" in data
         # --- ここまで ---
 
     def test_get_co2_with_limit(self, client: httpx.Client):
@@ -59,5 +65,10 @@ class TestMCPDependencies:
           3. 結果が1件であることを確認
         """
         # --- ここから実装 ---
-        pytest.skip("test_get_co2_with_limit を実装してください")
+        client.post("/co2/", json={"co2": 500.0})
+        resp = client.get("/co2/", params={"limit": 1})
+        assert resp.status_code == 200
+        data = resp.json()
+        assert isinstance(data, list)
+        assert len(data) == 1
         # --- ここまで ---
